@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getlike - Boost Your Social Media & Earn Money</title>
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #f4f7f9;
+            --text-color: #333;
+            --white: #ffffff;
+            --light-gray: #ecf0f1;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--secondary-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--light-gray);
+            padding: 40px 20px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin: 0 0 5px 0;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 20px;
+        }
+        
+        .section.alternate-bg {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Two Ways Section */
+        .two-ways-card {
+            text-align: left;
+            padding: 30px;
+        }
+
+        .two-ways-card h3 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Blog Section */
+        .blog-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Testimonials Section */
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+        .testimonial-author { font-weight: bold; margin-top: 20px; }
+        .stars { color: #f1c40f; font-size: 1.5rem; }
+
+        /* Ads Section */
+        .ads-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 40px 20px;
+            background-color: var(--light-gray);
+        }
+        
+        .ads-container img {
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FAQ Section */
+        .faq-accordion { max-width: 800px; margin: 0 auto; }
+        .faq-item { background-color: var(--white); margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .faq-question { padding: 20px; cursor: pointer; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.4s ease-in-out; }
+        .faq-item.active .faq-answer { max-height: 200px; padding: 0 20px 20px; }
+        .faq-question span { transition: transform 0.3s; }
+        .faq-item.active .faq-question span { transform: rotate(45deg); }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .footer-links a { color: var(--white); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .stats-container { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar container">
+            <div class="logo">GetLike</div>
+            <ul class="nav-links">
+            
+            </ul>
+            <a href="https://chat.whatsapp.com/LC8dTCQgyoPEIKTcVjCanQ?mode=ems_copy_t" class="cta-button" target="_blank">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Earn Money and Boost Your Instagram, TikTok, & VK</h1>
+        <p>Complete simple tasks—like, subscribe, comment—to earn real money. Or, buy likes, followers, and views to grow your accounts. Fast, safe, and effective.</p>
+        <a href="https://getlike.io/en/?ref=3580109" class="cta-button" target="_blank">Register Now & Get Started</a>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container container">
+            <div class="stat-item">
+                <h3>5,838,401+</h3>
+                <p>Happy Users</p>
+            </div>
+            <div class="stat-item">
+                <h3>10,669+</h3>
+                <p>Active Tasks</p>
+            </div>
+            <div class="stat-item">
+                <h3>1,143,695,117+</h3>
+                <p>Total Executions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Ways to Use Getlike -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <h2 class="section-title">Two Ways to Use Getlike</h2>
+            <div class="grid">
+                <div class="two-ways-card card">
+                    <h3>💰 Earn Real Money (It's Free)</h3>
+                    <p>Go to the "Task Market" and choose tasks that appeal to you. If you love social media, this is for you. Like posts, follow interesting people, and make videos. Review the work, and get paid for it! Withdraw your earnings or use them to boost your own social media profiles.</p>
+                </div>
+                <div class="two-ways-card card">
+                    <h3>🚀 Promote Your Account (It's Fast)</h3>
+                    <p>For busy users who want to grow their audience without the effort. Getlike offers a quick order store. Simply provide a link, choose the quantity of likes, followers, or views you want, and let us handle the rest. It's the perfect way to get a quick and safe Instagram boost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Ad Banner -->
+    <div class="ads-container">
+        <noindex><a rel="nofollow" target="_blank" href="https://getlike.io/en/?ref=3580109"><img src="https://getlike.io/media/reklama/728x90.gif?1" alt="Getlike"/></a></noindex>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="section alternate-bg">
+        <div class="container">
+            <h2 class="section-title">Our Promotion Services</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">❤️</div>
+                    <h3>Likes</h3>
+                    <p>Register to get unlimited Instagram likes from real users across a choice of countries to increase your post engagement.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Subscribers</h3>
+                    <p>High-quality, real-life accounts are guaranteed to boost your followers and give you a great start to reaching new heights.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👁️</div>
+                    <h3>Views</h3>
+                    <p>To boost your Instagram to unprecedented heights, boosting your video and IGTV views is a great way to do this.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Reviews</h3>
+                    <p>Increase trust and credibility in your business or brand by boosting positive comments and reviews on your profiles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section">
+        <div class="container">
+            <h2 class="section-title">6 Benefits of Working With Us</h2>
+            <div class="grid">
+                <div class="card"><h3>Increase Target Audience</h3><p>Reach your ideal audience on popular social networks.</p></div>
+                <div class="card"><h3>Plan Your Tasks</h3><p>Specify as many executions as you require for your campaigns.</p></div>
+                <div class="card"><h3>Quick Instagram Boost</h3><p>Take advantage of the latest and fastest promotion methods.</p></div>
+                <div class="card"><h3>Quality Assurance</h3><p>We value our clients and maintain the highest quality of services.</p></div>
+                <div class="card"><h3>Multiple Promotions</h3><p>A convenient interface for promoting multiple accounts at once.</p></div>
+                <div class="card"><h3>Complete Safety</h3><p>We never ask for your passwords. All interactions are secure.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section alternate-bg">
+        <div class="container">
+            <h2 class="section-title">Why Getlike is For You</h2>
+            <div class="blog-content">
+                <h3>Unlock Your Social Media Potential</h3>
+                <p>Getlike is a powerful and versatile platform designed for everyone. Whether you are an <strong>entrepreneur, a blogger, a large business, or an individual user,</strong> Getlike provides the tools you need to succeed. Our service is built to help you increase your target audience, plan your tasks with precision, and get a quick, effective boost on major platforms like Instagram, TikTok, and VK.</p>
+                <p>For those looking to earn, our "Task Market" offers a constant stream of simple tasks. It's a free, reliable, and easy way to earn real money online. With a low minimum withdrawal of just $2 and fast payouts every 1-2 days, Getlike has become a go-to platform for thousands of users worldwide looking for extra income. Join our community and start achieving your social media goals today!</p>
+                <a href="https://getlike.io/en/?ref=3580109" class="cta-button" target="_blank">Join Getlike Today!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banners -->
+    <div class="ads-container">
+        <noindex><a rel="nofollow" target="_blank" href="https://getlike.io/en/?ref=3580109"><img src="https://getlike.io/media/reklama/240x300.gif?1" alt="Getlike"/></a></noindex>
+        <noindex><a rel="nofollow" target="_blank" href="https://getlike.io/en/?ref=3580109"><img src="https://getlike.io/media/reklama/300x500_1.jpg?1" alt="Getlike"/></a></noindex>
+        <noindex><a rel="nofollow" target="_blank" href="https://getlike.io/en/?ref=3580109"><img src="https://getlike.io/media/reklama/200x300.gif?1" alt="Getlike"/></a></noindex>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Feedback From Our Users</h2>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Getlike is a money-making tool for anyone. I never thought it was so easy to earn real money on social networks. I'm really impressed and I've already earned over $50 in just two weeks."</p>
+                <div class="testimonial-author">- Alexander Sizonov</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section alternate-bg">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item"><div class="faq-question">What is the service for?<span>+</span></div><div class="faq-answer"><p>Getlike is designed for comprehensive promotion on social networks by engaging with interested users like you.</p></div></div>
+                <div class="faq-item"><div class="faq-question">Can I stop my task?<span>+</span></div><div class="faq-answer"><p>Of course, you can stop, edit or delete your promotion tasks at any time from your dashboard.</p></div></div>
+                <div class="faq-item"><div class="faq-question">Is it safe?<span>+</span></div><div class="faq-answer"><p>Yes, we do not require any personal data or passwords from users. Your privacy and security are our top priorities.</p></div></div>
+                <div class="faq-item"><div class="faq-question">Is it possible to make money on Get
